@@ -11,7 +11,7 @@
  * a voce, letti al montaggio): il problema a parole con variabili e dati, il modello simbolico, la figura, il
  * blocco «Soluzione ottima», il modello numerico in fondo al riquadro. La figura mostra i due fondi, alti quanto
  * il budget, con i progetti finanziati impilati dentro (altezza = costo) e, in grigio, quelli non finanziati;
- * accanto a ogni blocco, sempre, il nome del progetto, i punti e il costo.
+ * accanto a ogni blocco, sempre, il nome del progetto, il beneficio (solo il valore) e il costo.
  * L'ottimo enumera le 1024 assegnazioni delle binarie, il rilassamento usa il simplesso (GI_MIP_D).
  */
 (function () {
@@ -130,7 +130,7 @@
         for (const e of et) {
           if (Math.abs(e.y - e.ym) > 2) M.linea(crea, x1 - 4, e.ym, xl - 3, e.y, { strokeColor: e.col, strokeWidth: 1.5 });
           M.scritta(crea, xl, e.y + 6.5, nomi[e.i], { fontSize: 11.5, strokeColor: C.testo, anchorX: "left", cssStyle: "font-weight:700" });
-          M.scritta(crea, xl, e.y - 6.5, T(`${DATI.p[e.i]} punti · ${R.costo[e.i]} M€`, `${DATI.p[e.i]} points · ${R.costo[e.i]} M€`),
+          M.scritta(crea, xl, e.y - 6.5, `${DATI.p[e.i]} · ${R.costo[e.i]} M€`,
             { fontSize: 11, strokeColor: C.muted, anchorX: "left" });
         }
         return x0;
