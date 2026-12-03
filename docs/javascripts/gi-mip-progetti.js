@@ -10,7 +10,8 @@
  * Stesso formato dell'app «mip-lotti» (gi-mip-lotti.js, da cui vengono SOL, FONDO, DV, numLP, FR e la ricetta
  * a voce, letti al montaggio): il problema a parole con variabili e dati, il modello simbolico, la figura, il
  * blocco «Soluzione ottima», il modello numerico in fondo al riquadro. La figura mostra i due fondi, alti quanto
- * il budget, con i progetti finanziati impilati dentro (altezza = costo) e, in grigio, quelli non finanziati.
+ * il budget, con i progetti finanziati impilati dentro (altezza = costo) e, in grigio, quelli non finanziati;
+ * accanto a ogni blocco, sempre, il nome del progetto, i punti e il costo.
  * L'ottimo enumera le 1024 assegnazioni delle binarie, il rilassamento usa il simplesso (GI_MIP_D).
  */
 (function () {
@@ -106,28 +107,43 @@
       const COL = [C.a, C.b, C.c, C.d, C.e], y0 = 62, alto = H - 44;
       const fuori = [...Array(N).keys()].filter((i) => !R.fondo[i]), costoFuori = fuori.reduce((t, i) => t + R.costo[i], 0);
       const u = (alto - y0) / Math.max(12, ...R.b, costoFuori);   // pixel per M€
-      const larg = Math.min(170, W * 0.22), xk = [W * 0.2, W * 0.48], xf = W * 0.79;
-      const blocco = (x, y, i, grigio) => {
-        const h = R.costo[i] * u, col = grigio ? C.grigio : COL[i];
-        M.rett(crea, x - larg / 2 + 4, y, x + larg / 2 - 4, y + h - 2, { fillColor: col, fillOpacity: grigio ? 0.35 : 0.85, strokeColor: col, strokeWidth: 1 });
-        const stile = { fontSize: 12, strokeColor: grigio ? C.testo : "#ffffff", cssStyle: "font-weight:700" }, ym = y + (h - 2) / 2;
-        if (h > 38) {
-          M.scritta(crea, x, ym + 8, nomi[i], stile);
-          M.scritta(crea, x, ym - 8, T(`${DATI.p[i]} punti · ${R.costo[i]} M€`, `${DATI.p[i]} points · ${R.costo[i]} M€`), Object.assign({}, stile, { cssStyle: "" }));
-        } else M.scritta(crea, x, ym, nomi[i], stile);
-        return y + h;
+      // tre gruppi (fondo regionale, fondo europeo, non finanziati): una barra stretta e, alla sua destra, le etichette.
+      // Le etichette stanno fuori dai blocchi perché un blocco da 1 M€ può essere alto pochi pixel: così nome,
+      // punti e costo si leggono sempre. Se due blocchi sono troppo bassi, le etichette si scostano e una lineetta
+      // del colore del progetto le collega al loro blocco.
+      const m = W * 0.03, G = (W - 2 * m) / 3, larg = Math.min(64, G * 0.26), gx = (g) => m + g * G;
+      const LH = 26, yMin = y0 + 7, yMax = H - 39;   // passo fra le etichette e i limiti del loro centro
+      const gruppo = (g, progetti, grigio) => {
+        const x0 = gx(g), x1 = x0 + larg, xl = x1 + 10;
+        let y = y0;
+        const et = progetti.map((i) => {
+          const h = R.costo[i] * u, col = grigio ? C.grigio : COL[i];
+          M.rett(crea, x0 + 4, y, x1 - 4, y + h - 2, { fillColor: col, fillOpacity: grigio ? 0.35 : 0.85, strokeColor: col, strokeWidth: 1 });
+          const e = { i, col, ym: y + (h - 2) / 2 };
+          y += h;
+          return e;
+        });
+        // posizioni delle etichette: il più vicino possibile al blocco, senza sovrapporsi
+        const passo = et.length > 1 ? Math.min(LH, (yMax - yMin) / (et.length - 1)) : LH;
+        et.forEach((e, j) => { e.y = Math.max(e.ym, yMin, j ? et[j - 1].y + passo : -Infinity); });
+        for (let j = et.length - 1; j >= 0; j--) et[j].y = Math.min(et[j].y, j < et.length - 1 ? et[j + 1].y - passo : yMax);
+        for (const e of et) {
+          if (Math.abs(e.y - e.ym) > 2) M.linea(crea, x1 - 4, e.ym, xl - 3, e.y, { strokeColor: e.col, strokeWidth: 1.5 });
+          M.scritta(crea, xl, e.y + 6.5, nomi[e.i], { fontSize: 11.5, strokeColor: C.testo, anchorX: "left", cssStyle: "font-weight:700" });
+          M.scritta(crea, xl, e.y - 6.5, T(`${DATI.p[e.i]} punti · ${R.costo[e.i]} M€`, `${DATI.p[e.i]} points · ${R.costo[e.i]} M€`),
+            { fontSize: 11, strokeColor: C.muted, anchorX: "left" });
+        }
+        return x0;
       };
       [0, 1].forEach((k) => {
-        const x = xk[k];
-        let y = y0, speso = 0;
-        for (let i = 0; i < N; i++) if (R.fondo[i] === k + 1) { y = blocco(x, y, i, false); speso += R.costo[i]; }
-        M.rett(crea, x - larg / 2, y0, x + larg / 2, y0 + R.b[k] * u, { strokeColor: C.testo, strokeWidth: 2.5 });
-        M.scritta(crea, x, y0 - 14, T(`fondo ${fondi[k]}`, `${fondi[k]} fund`), { fontSize: 13, strokeColor: C.testo, cssStyle: "font-weight:700" });
-        M.scritta(crea, x, y0 - 32, T(`speso ${speso} su ${R.b[k]} M€`, `spent ${speso} of ${R.b[k]} M€`), { fontSize: 12, strokeColor: C.muted });
+        const progetti = [...Array(N).keys()].filter((i) => R.fondo[i] === k + 1), speso = progetti.reduce((t, i) => t + R.costo[i], 0);
+        const x0 = gruppo(k, progetti, false);
+        M.rett(crea, x0, y0, x0 + larg, y0 + R.b[k] * u, { strokeColor: C.testo, strokeWidth: 2.5 });
+        M.scritta(crea, x0, y0 - 14, T(`fondo ${fondi[k]}`, `${fondi[k]} fund`), { fontSize: 13, strokeColor: C.testo, anchorX: "left", cssStyle: "font-weight:700" });
+        M.scritta(crea, x0, y0 - 32, T(`speso ${speso} su ${R.b[k]} M€`, `spent ${speso} of ${R.b[k]} M€`), { fontSize: 12, strokeColor: C.muted, anchorX: "left" });
       });
-      let y = y0;
-      for (const i of fuori) y = blocco(xf, y, i, true);
-      M.scritta(crea, xf, y0 - 14, T("non finanziati", "not financed"), { fontSize: 13, strokeColor: C.muted, cssStyle: "font-weight:700" });
+      const x0 = gruppo(2, fuori, true);
+      M.scritta(crea, x0, y0 - 14, T("non finanziati", "not financed"), { fontSize: 13, strokeColor: C.muted, anchorX: "left", cssStyle: "font-weight:700" });
     },
     letture: () => "",
     soluzione(R) {
