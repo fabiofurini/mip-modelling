@@ -153,9 +153,7 @@
       return H.SOL.blocco(
         H.SOL.valore(T("Beneficio ottimo", "Optimal benefit"), pt(R.z), R.zLP === null ? null : pt(R.zLP), R.zLP === null ? null : FR.gap(R.zLP, R.z)),
         // la matrice x̃(MILP): una riga per fondo k, una colonna per progetto i
-        [H.SOL.tab(T("Matrice \\(\\tilde x(\\text{MILP})\\): fondo \\(k\\) per riga, progetto \\(i\\) per colonna",
-          "Matrix \\(\\tilde x(\\text{MILP})\\): fund \\(k\\) by row, project \\(i\\) by column"),
-          ["\\(k \\,\\backslash\\, i\\)", ...R.fondo.map((_, i) => String(i + 1))],
+        [H.SOL.tab("", ["\\(k \\,\\backslash\\, i\\)", ...R.fondo.map((_, i) => String(i + 1))],
           [1, 2].map((k) => [String(k), ...R.fondo.map((q) => (q === k ? "1" : "0"))]))]);
     },
     domanda: T("Porta \\(b_1\\) a 12: il gap va a zero. Porta \\(c_5\\) a 7: si finanziano solo i progetti 2 e 5, biblioteca e illuminazione LED.",
