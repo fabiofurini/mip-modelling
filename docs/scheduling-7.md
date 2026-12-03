@@ -114,22 +114,22 @@ The model written on the data of the instance:
 $$
 \begin{array}{rrrrrrrrrrrrr c l}
 \min &  &  &  &  &  &  &  &  &  & \tau_1 & +\tau_2 & +\tau_3 &  & \\
-\text{subject to} & s_{12} &  & +s_{21} &  &  &  &  &  &  &  &  &  & = & 1\\
- &  & s_{13} &  &  & +s_{31} &  &  &  &  &  &  &  & = & 1\\
- &  &  &  & s_{23} &  & +s_{32} &  &  &  &  &  &  & = & 1\\
- & -15s_{12} &  &  &  &  &  & -\kappa_1 & +\kappa_2 &  &  &  &  & \ge & -11\\
- &  & -15s_{13} &  &  &  &  & -\kappa_1 &  & +\kappa_3 &  &  &  & \ge & -9\\
- &  &  & -15s_{21} &  &  &  & +\kappa_1 & -\kappa_2 &  &  &  &  & \ge & -10\\
- &  &  &  & -15s_{23} &  &  &  & -\kappa_2 & +\kappa_3 &  &  &  & \ge & -9\\
- &  &  &  &  & -15s_{31} &  & +\kappa_1 &  & -\kappa_3 &  &  &  & \ge & -10\\
- &  &  &  &  &  & -15s_{32} &  & +\kappa_2 & -\kappa_3 &  &  &  & \ge & -11\\
+\text{subject to} & s_{1,2} &  & +s_{2,1} &  &  &  &  &  &  &  &  &  & = & 1\\
+ &  & s_{1,3} &  &  & +s_{3,1} &  &  &  &  &  &  &  & = & 1\\
+ &  &  &  & s_{2,3} &  & +s_{3,2} &  &  &  &  &  &  & = & 1\\
+ & -15s_{1,2} &  &  &  &  &  & -\kappa_1 & +\kappa_2 &  &  &  &  & \ge & -11\\
+ &  & -15s_{1,3} &  &  &  &  & -\kappa_1 &  & +\kappa_3 &  &  &  & \ge & -9\\
+ &  &  & -15s_{2,1} &  &  &  & +\kappa_1 & -\kappa_2 &  &  &  &  & \ge & -10\\
+ &  &  &  & -15s_{2,3} &  &  &  & -\kappa_2 & +\kappa_3 &  &  &  & \ge & -9\\
+ &  &  &  &  & -15s_{3,1} &  & +\kappa_1 &  & -\kappa_3 &  &  &  & \ge & -10\\
+ &  &  &  &  &  & -15s_{3,2} &  & +\kappa_2 & -\kappa_3 &  &  &  & \ge & -11\\
  &  &  &  &  &  &  & -\kappa_1 &  &  & +\tau_1 &  &  & \ge & -3\\
  &  &  &  &  &  &  &  & -\kappa_2 &  &  & +\tau_2 &  & \ge & -4\\
  &  &  &  &  &  &  &  &  & -\kappa_3 &  &  & +\tau_3 & \ge & -10\\
  &  &  &  &  &  &  & \kappa_1 &  &  &  &  &  & \ge & 5\\
  &  &  &  &  &  &  &  & \kappa_2 &  &  &  &  & \ge & 4\\
  &  &  &  &  &  &  &  &  & \kappa_3 &  &  &  & \ge & 6\\
- & s_{12}, & s_{13}, & s_{21}, & s_{23}, & s_{31}, & s_{32} &  &  &  &  &  &  & \in & \{0, 1\}\\
+ & s_{1,2}, & s_{1,3}, & s_{2,1}, & s_{2,3}, & s_{3,1}, & s_{3,2} &  &  &  &  &  &  & \in & \{0, 1\}\\
  &  &  &  &  &  &  & \kappa_1, & \kappa_2, & \kappa_3 &  &  &  & \ge & 0\\
  &  &  &  &  &  &  &  &  &  & \tau_1, & \tau_2, & \tau_3 & \ge & 0
 \end{array}
@@ -181,21 +181,21 @@ The same dual, written on the data of the instance:
 
 $$
 \begin{array}{rrrrrrrrrrrrrrrr c l}
-\max & \alpha_{12} & +\alpha_{13} & +\alpha_{23} & -11\beta_{12} & -9\beta_{13} & -10\beta_{21} & -9\beta_{23} & -10\beta_{31} & -11\beta_{32} & -3\gamma_1 & -4\gamma_2 & -10\gamma_3 & +5\delta_1 & +4\delta_2 & +6\delta_3 &  & \\
-\text{subject to} & \alpha_{12} &  &  & -15\beta_{12} &  &  &  &  &  &  &  &  &  &  &  & \le & 0\\
- &  & \alpha_{13} &  &  & -15\beta_{13} &  &  &  &  &  &  &  &  &  &  & \le & 0\\
- &  &  & \alpha_{23} &  &  &  & -15\beta_{23} &  &  &  &  &  &  &  &  & \le & 0\\
- & \alpha_{12} &  &  &  &  & -15\beta_{21} &  &  &  &  &  &  &  &  &  & \le & 0\\
- &  & \alpha_{13} &  &  &  &  &  & -15\beta_{31} &  &  &  &  &  &  &  & \le & 0\\
- &  &  & \alpha_{23} &  &  &  &  &  & -15\beta_{32} &  &  &  &  &  &  & \le & 0\\
- &  &  &  & -\beta_{12} & -\beta_{13} & +\beta_{21} &  & +\beta_{31} &  & -\gamma_1 &  &  & +\delta_1 &  &  & \le & 0\\
- &  &  &  & \beta_{12} &  & -\beta_{21} & -\beta_{23} &  & +\beta_{32} &  & -\gamma_2 &  &  & +\delta_2 &  & \le & 0\\
- &  &  &  &  & \beta_{13} &  & +\beta_{23} & -\beta_{31} & -\beta_{32} &  &  & -\gamma_3 &  &  & +\delta_3 & \le & 0\\
+\max & \alpha_{1,2} & +\alpha_{1,3} & +\alpha_{2,3} & -11\beta_{1,2} & -9\beta_{1,3} & -10\beta_{2,1} & -9\beta_{2,3} & -10\beta_{3,1} & -11\beta_{3,2} & -3\gamma_1 & -4\gamma_2 & -10\gamma_3 & +5\delta_1 & +4\delta_2 & +6\delta_3 &  & \\
+\text{subject to} & \alpha_{1,2} &  &  & -15\beta_{1,2} &  &  &  &  &  &  &  &  &  &  &  & \le & 0\\
+ &  & \alpha_{1,3} &  &  & -15\beta_{1,3} &  &  &  &  &  &  &  &  &  &  & \le & 0\\
+ &  &  & \alpha_{2,3} &  &  &  & -15\beta_{2,3} &  &  &  &  &  &  &  &  & \le & 0\\
+ & \alpha_{1,2} &  &  &  &  & -15\beta_{2,1} &  &  &  &  &  &  &  &  &  & \le & 0\\
+ &  & \alpha_{1,3} &  &  &  &  &  & -15\beta_{3,1} &  &  &  &  &  &  &  & \le & 0\\
+ &  &  & \alpha_{2,3} &  &  &  &  &  & -15\beta_{3,2} &  &  &  &  &  &  & \le & 0\\
+ &  &  &  & -\beta_{1,2} & -\beta_{1,3} & +\beta_{2,1} &  & +\beta_{3,1} &  & -\gamma_1 &  &  & +\delta_1 &  &  & \le & 0\\
+ &  &  &  & \beta_{1,2} &  & -\beta_{2,1} & -\beta_{2,3} &  & +\beta_{3,2} &  & -\gamma_2 &  &  & +\delta_2 &  & \le & 0\\
+ &  &  &  &  & \beta_{1,3} &  & +\beta_{2,3} & -\beta_{3,1} & -\beta_{3,2} &  &  & -\gamma_3 &  &  & +\delta_3 & \le & 0\\
  &  &  &  &  &  &  &  &  &  & \gamma_1 &  &  &  &  &  & \le & 1\\
  &  &  &  &  &  &  &  &  &  &  & \gamma_2 &  &  &  &  & \le & 1\\
  &  &  &  &  &  &  &  &  &  &  &  & \gamma_3 &  &  &  & \le & 1\\
- & \alpha_{12}, & \alpha_{13}, & \alpha_{23} &  &  &  &  &  &  &  &  &  &  &  &  & \gtreqless & 0\\
- &  &  &  & \beta_{12}, & \beta_{13}, & \beta_{21}, & \beta_{23}, & \beta_{31}, & \beta_{32} &  &  &  &  &  &  & \ge & 0\\
+ & \alpha_{1,2}, & \alpha_{1,3}, & \alpha_{2,3} &  &  &  &  &  &  &  &  &  &  &  &  & \gtreqless & 0\\
+ &  &  &  & \beta_{1,2}, & \beta_{1,3}, & \beta_{2,1}, & \beta_{2,3}, & \beta_{3,1}, & \beta_{3,2} &  &  &  &  &  &  & \ge & 0\\
  &  &  &  &  &  &  &  &  &  & \gamma_1, & \gamma_2, & \gamma_3 &  &  &  & \ge & 0\\
  &  &  &  &  &  &  &  &  &  &  &  &  & \delta_1, & \delta_2, & \delta_3 & \ge & 0
 \end{array}
@@ -267,9 +267,9 @@ heuristic is the same EDD rule, which now waits for the release.
 |---|---:|---|
 | $\mathit{UB}$ | $12$ | heuristic solution |
 | $\mathit{LB}$ | $2$ | dual certificate built by hand |
-| $z(\text{LP})$ | $4$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $4$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $12$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $4$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $4$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $12$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

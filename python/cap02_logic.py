@@ -161,14 +161,14 @@ salva_dati(pd.DataFrame({"project": list(r), "revenue": list(r.values()),
 
 def modello_selezione(con_logica=True):
     m = nuovo_modello("project_selection")
-    xv = m.addVars(R(1, 11), vtype=GRB.BINARY, name="x")
-    m.setObjective(gp.quicksum(r[p] * xv[p] for p in R(1, 11)), GRB.MAXIMIZE)
-    m.addConstr(gp.quicksum(b[p] * xv[p] for p in R(1, 11)) <= budget, name="budget")
+    xv = m.addVars(10, vtype=GRB.BINARY, name="x")      # indices from 0: x[p-1] is project p
+    m.setObjective(gp.quicksum(r[p] * xv[p - 1] for p in R(1, 11)), GRB.MAXIMIZE)
+    m.addConstr(gp.quicksum(b[p] * xv[p - 1] for p in R(1, 11)) <= budget, name="budget")
     if con_logica:
         for i, (_, formula) in enumerate(ESERCIZI["2.1"], 1):
             for j, cl in enumerate(cnf(formula), 1):
                 coef, verso, rhs = vincolo(cl)
-                lhs = gp.quicksum(k * xv[int(n[1:])] for n, k in coef.items())
+                lhs = gp.quicksum(k * xv[int(n[1:]) - 1] for n, k in coef.items())
                 m.addConstr(lhs <= rhs if verso == "<=" else lhs >= rhs, name=f"logic{i}_{j}")
     return m, xv
 
@@ -179,7 +179,7 @@ m_log, x_log = modello_selezione(con_logica=True)
 salva_modello(m_log, "cap02_progetti")
 z_log = risolvi(m_log)
 zlp_log, _, _ = rilassamento(m_log, rafforzato=True)
-scelti = sorted(p for p in R(1, 11) if x_log[p].X > 0.5)
+scelti = sorted(p for p in R(1, 11) if x_log[p - 1].X > 0.5)
 print(f"Without the logical constraints:  z = {frazione(z_libero)}")
 print(f"With the logical constraints:     z = {frazione(z_log)}   projects chosen: {scelti}")
 print(f"                                  cost {sum(b[p] for p in scelti)} out of a budget of {budget}")

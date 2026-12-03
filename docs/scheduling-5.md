@@ -237,9 +237,9 @@ deal over the recipe of the base problem.
 |---|---:|---|
 | $\mathit{UB}$ | $\frac{157}{5}$ | dual certificate built by hand |
 | $\mathit{LB}$ | $17$ | heuristic solution |
-| $z(\text{LP})$ | $17$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $17$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $17$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $17$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $17$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $17$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

@@ -115,14 +115,14 @@ The model written on the data of the instance:
 
 $$
 \begin{array}{rrrrrrrrr c l}
-\min & 60x_1 & +90x_2 & +4y_{11} & +5y_{12} & +6y_{13} & +6y_{21} & +4y_{22} & +3y_{23} &  & \\
-\text{subject to} & 50x_1 &  & -y_{11} & -y_{12} & -y_{13} &  &  &  & \ge & 0\\
- &  & 50x_2 &  &  &  & -y_{21} & -y_{22} & -y_{23} & \ge & 0\\
- &  &  & y_{11} &  &  & +y_{21} &  &  & = & 8\\
- &  &  &  & y_{12} &  &  & +y_{22} &  & = & 25\\
- &  &  &  &  & y_{13} &  &  & +y_{23} & = & 27\\
+\min & 60x_1 & +90x_2 & +4y_{1,1} & +5y_{1,2} & +6y_{1,3} & +6y_{2,1} & +4y_{2,2} & +3y_{2,3} &  & \\
+\text{subject to} & 50x_1 &  & -y_{1,1} & -y_{1,2} & -y_{1,3} &  &  &  & \ge & 0\\
+ &  & 50x_2 &  &  &  & -y_{2,1} & -y_{2,2} & -y_{2,3} & \ge & 0\\
+ &  &  & y_{1,1} &  &  & +y_{2,1} &  &  & = & 8\\
+ &  &  &  & y_{1,2} &  &  & +y_{2,2} &  & = & 25\\
+ &  &  &  &  & y_{1,3} &  &  & +y_{2,3} & = & 27\\
  & x_1, & x_2 &  &  &  &  &  &  & \in & \{0, 1\}\\
- &  &  & y_{11}, & y_{12}, & y_{13}, & y_{21}, & y_{22}, & y_{23} & \ge & 0
+ &  &  & y_{1,1}, & y_{1,2}, & y_{1,3}, & y_{2,1}, & y_{2,2}, & y_{2,3} & \ge & 0
 \end{array}
 $$
 
@@ -249,9 +249,9 @@ already has the lowest cost per litre.
 |---|---:|---|
 | $\mathit{UB}$ | $439$ | heuristic solution |
 | $\mathit{LB}$ | $\frac{1581}{5}$ | dual certificate built by hand |
-| $z(\text{LP})$ | $325$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $325$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $365$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $325$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $325$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $365$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

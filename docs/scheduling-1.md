@@ -118,14 +118,14 @@ The model written on the data of the instance:
 
 $$
 \begin{array}{rrrrrrrrrr c l}
-\min & 5x_{11} & +10x_{12} & +2x_{13} & +5x_{21} & +4x_{22} & +6x_{23} & +5x_{31} & +4x_{32} & +6x_{33} &  & \\
-\text{subject to} & x_{11} & +x_{12} & +x_{13} &  &  &  &  &  &  & = & 1\\
- &  &  &  & x_{21} & +x_{22} & +x_{23} &  &  &  & = & 1\\
- &  &  &  &  &  &  & x_{31} & +x_{32} & +x_{33} & = & 1\\
- & 2x_{11} &  &  & +3x_{21} &  &  & +4x_{31} &  &  & \le & 5\\
- &  & x_{12} &  &  & +4x_{22} &  &  & +5x_{32} &  & \le & 6\\
- &  &  & 3x_{13} &  &  & +2x_{23} &  &  & +3x_{33} & \le & 7\\
- & x_{11}, & x_{12}, & x_{13}, & x_{21}, & x_{22}, & x_{23}, & x_{31}, & x_{32}, & x_{33} & \in & \{0, 1\}
+\min & 5x_{1,1} & +10x_{1,2} & +2x_{1,3} & +5x_{2,1} & +4x_{2,2} & +6x_{2,3} & +5x_{3,1} & +4x_{3,2} & +6x_{3,3} &  & \\
+\text{subject to} & x_{1,1} & +x_{1,2} & +x_{1,3} &  &  &  &  &  &  & = & 1\\
+ &  &  &  & x_{2,1} & +x_{2,2} & +x_{2,3} &  &  &  & = & 1\\
+ &  &  &  &  &  &  & x_{3,1} & +x_{3,2} & +x_{3,3} & = & 1\\
+ & 2x_{1,1} &  &  & +3x_{2,1} &  &  & +4x_{3,1} &  &  & \le & 5\\
+ &  & x_{1,2} &  &  & +4x_{2,2} &  &  & +5x_{3,2} &  & \le & 6\\
+ &  &  & 3x_{1,3} &  &  & +2x_{2,3} &  &  & +3x_{3,3} & \le & 7\\
+ & x_{1,1}, & x_{1,2}, & x_{1,3}, & x_{2,1}, & x_{2,2}, & x_{2,3}, & x_{3,1}, & x_{3,2}, & x_{3,3} & \in & \{0, 1\}
 \end{array}
 $$
 
@@ -163,9 +163,9 @@ Run on the instance (output of the script):
   among the others, costs $5$ and $6$: the minimum is machine 1, hence
   $x[3][1] = 1$ and $ra[1] = 5 - 4 = 1$.
 
-Solution $\bar x_{13} = \bar x_{22} = \bar x_{31} = 1$, value $2 + 4 + 5 = 11$:
+Solution $\bar x_{1,3} = \bar x_{2,2} = \bar x_{3,1} = 1$, value $2 + 4 + 5 = 11$:
 $\mathit{UB} = 11$, i.e.\ $z(\text{MILP}) \le 11$. Next-fit and first-fit both
-find $x_{11} = x_{21} = x_{32} = 1$, of value $14$.
+find $x_{1,1} = x_{2,1} = x_{3,2} = 1$, of value $14$.
 
 ## LP relaxation and dual: the dual bound
 
@@ -234,7 +234,7 @@ improve it, with $\pi_m < 0$ where the availability is tight.
 **What the solver says.** $z(\text{LP}) = 53/5 = 10.6$ (equal to the optimum
 of the dual: strong duality), with duals $\tilde\mu = (2,\ 4.8,\ 5)$ and
 $\tilde\pi = (0,\ -0.2,\ 0)$: machine 2 is the tight resource. The integer
-optimum is $z(\text{MILP}) = 11$ with $\tilde x_{13} = \tilde x_{22} = \tilde x_{31} = 1$:
+optimum is $z(\text{MILP}) = 11$ with $\tilde x_{1,3} = \tilde x_{2,2} = \tilde x_{3,1} = 1$:
 the best-fit heuristic had found the optimum, but only the solver certifies it
 — the dual bound stopped at $10$ (and since the costs are integer,
 $\lceil 53/5 \rceil = 11$ closes the gap).
@@ -293,9 +293,9 @@ places job 2 last; the two bounds meet and the problem closes without the solver
 |---|---:|---|
 | $\mathit{UB}$ | $12$ | heuristic solution |
 | $\mathit{LB}$ | $12$ | dual certificate built by hand |
-| $z(\text{LP})$ | $12$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $12$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $12$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $12$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $12$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $12$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

@@ -70,7 +70,7 @@
         \\sum_{k=1}^{m} x_{ik} &\\le 1, & \\forall i \\in \\{1, \\dots, n\\}, \\\\
         x_{ik} &\\in \\{0, 1\\}, & \\forall i \\in \\{1, \\dots, n\\},~\\forall k \\in \\{1, \\dots, m\\}.`;
       const vars = [];
-      for (let i = 0; i < N; i++) for (let k = 0; k < K; k++) vars[ix(i, k)] = `x_{${i + 1}${k + 1}}`;
+      for (let i = 0; i < N; i++) for (let k = 0; k < K; k++) vars[ix(i, k)] = `x_{${i + 1},${k + 1}}`;
       const num = H.numLP({ senso: "max", vars, c: R.P.c, cifre: 0, righe: R.P.A.map((a, q) => ({ a, rel: R.P.rel[q], rhs: R.P.b[q] })),
         dominio: [{ cols: [...vars.keys()], rel: "\\in", rhs: "\\{0, 1\\}" }] },
         T(`Il modello MILP dell'istanza: ${vars.length} variabili binarie, ${R.P.b.length} vincoli.`, `The MILP model of the instance: ${vars.length} binary variables, ${R.P.b.length} constraints.`));

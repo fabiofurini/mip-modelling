@@ -177,19 +177,19 @@ The same dual, written on the data of the instance:
 
 $$
 \begin{array}{rrrrrrrrrrrrrrrrrrrr c l}
-\min &  &  &  &  &  &  & \lambda_{13} & +\lambda_{14} & +\lambda_{23} & +\lambda_{24} & +\lambda_{15} & +\lambda_{16} & +\lambda_{25} & +\lambda_{26} & +\lambda_{35} & +\lambda_{36} & +\lambda_{45} & +\lambda_{46} & +50\mu &  & \\
-\text{subject to} & \pi_1 &  &  &  &  &  & +\lambda_{13} & +\lambda_{14} &  &  & +\lambda_{15} & +\lambda_{16} &  &  &  &  &  &  & +5\mu & \ge & 10\\
- &  & \pi_2 &  &  &  &  &  &  & +\lambda_{23} & +\lambda_{24} &  &  & +\lambda_{25} & +\lambda_{26} &  &  &  &  & +15\mu & \ge & 5\\
- &  &  & \pi_3 &  &  &  & +\lambda_{13} &  & +\lambda_{23} &  &  &  &  &  & +\lambda_{35} & +\lambda_{36} &  &  & +25\mu & \ge & 20\\
- &  &  &  & \pi_4 &  &  &  & +\lambda_{14} &  & +\lambda_{24} &  &  &  &  &  &  & +\lambda_{45} & +\lambda_{46} & +15\mu & \ge & 12\\
- &  &  &  &  & \pi_5 &  &  &  &  &  & +\lambda_{15} &  & +\lambda_{25} &  & +\lambda_{35} &  & +\lambda_{45} &  & +10\mu & \ge & 10\\
- &  &  &  &  &  & \pi_6 &  &  &  &  &  & +\lambda_{16} &  & +\lambda_{26} &  & +\lambda_{36} &  & +\lambda_{46} & +38\mu & \ge & 22\\
+\min &  &  &  &  &  &  & \lambda_{1,3} & +\lambda_{1,4} & +\lambda_{2,3} & +\lambda_{2,4} & +\lambda_{1,5} & +\lambda_{1,6} & +\lambda_{2,5} & +\lambda_{2,6} & +\lambda_{3,5} & +\lambda_{3,6} & +\lambda_{4,5} & +\lambda_{4,6} & +50\mu &  & \\
+\text{subject to} & \pi_1 &  &  &  &  &  & +\lambda_{1,3} & +\lambda_{1,4} &  &  & +\lambda_{1,5} & +\lambda_{1,6} &  &  &  &  &  &  & +5\mu & \ge & 10\\
+ &  & \pi_2 &  &  &  &  &  &  & +\lambda_{2,3} & +\lambda_{2,4} &  &  & +\lambda_{2,5} & +\lambda_{2,6} &  &  &  &  & +15\mu & \ge & 5\\
+ &  &  & \pi_3 &  &  &  & +\lambda_{1,3} &  & +\lambda_{2,3} &  &  &  &  &  & +\lambda_{3,5} & +\lambda_{3,6} &  &  & +25\mu & \ge & 20\\
+ &  &  &  & \pi_4 &  &  &  & +\lambda_{1,4} &  & +\lambda_{2,4} &  &  &  &  &  &  & +\lambda_{4,5} & +\lambda_{4,6} & +15\mu & \ge & 12\\
+ &  &  &  &  & \pi_5 &  &  &  &  &  & +\lambda_{1,5} &  & +\lambda_{2,5} &  & +\lambda_{3,5} &  & +\lambda_{4,5} &  & +10\mu & \ge & 10\\
+ &  &  &  &  &  & \pi_6 &  &  &  &  &  & +\lambda_{1,6} &  & +\lambda_{2,6} &  & +\lambda_{3,6} &  & +\lambda_{4,6} & +38\mu & \ge & 22\\
  & -\pi_1 & -\pi_2 &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & \ge & 5\\
  &  &  & -\pi_3 & -\pi_4 &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & \ge & 4\\
  &  &  &  &  & -\pi_5 & -\pi_6 &  &  &  &  &  &  &  &  &  &  &  &  &  & \ge & 10\\
- &  &  &  &  &  &  & -\lambda_{13} & -\lambda_{14} & -\lambda_{23} & -\lambda_{24} & -\lambda_{15} & -\lambda_{16} & -\lambda_{25} & -\lambda_{26} & -\lambda_{35} & -\lambda_{36} & -\lambda_{45} & -\lambda_{46} & +10\mu & \ge & 0\\
+ &  &  &  &  &  &  & -\lambda_{1,3} & -\lambda_{1,4} & -\lambda_{2,3} & -\lambda_{2,4} & -\lambda_{1,5} & -\lambda_{1,6} & -\lambda_{2,5} & -\lambda_{2,6} & -\lambda_{3,5} & -\lambda_{3,6} & -\lambda_{4,5} & -\lambda_{4,6} & +10\mu & \ge & 0\\
  & \pi_1, & \pi_2, & \pi_3, & \pi_4, & \pi_5, & \pi_6 &  &  &  &  &  &  &  &  &  &  &  &  &  & \le & 0\\
- &  &  &  &  &  &  & \lambda_{13}, & \lambda_{14}, & \lambda_{23}, & \lambda_{24}, & \lambda_{15}, & \lambda_{16}, & \lambda_{25}, & \lambda_{26}, & \lambda_{35}, & \lambda_{36}, & \lambda_{45}, & \lambda_{46} &  & \ge & 0\\
+ &  &  &  &  &  &  & \lambda_{1,3}, & \lambda_{1,4}, & \lambda_{2,3}, & \lambda_{2,4}, & \lambda_{1,5}, & \lambda_{1,6}, & \lambda_{2,5}, & \lambda_{2,6}, & \lambda_{3,5}, & \lambda_{3,6}, & \lambda_{4,5}, & \lambda_{4,6} &  & \ge & 0\\
  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  &  & \mu & \ge & 0
 \end{array}
 $$
@@ -252,9 +252,9 @@ construction — and then fills the remaining time.
 |---|---:|---|
 | $\mathit{UB}$ | $107$ | dual certificate built by hand |
 | $\mathit{LB}$ | $32$ | heuristic solution |
-| $z(\text{LP})$ | $\frac{309}{7}$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $\frac{309}{7}$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $40$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $\frac{309}{7}$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $\frac{309}{7}$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $40$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

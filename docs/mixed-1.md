@@ -314,9 +314,9 @@ objects enumeration is the most honest rule.
 |---|---:|---|
 | $\mathit{UB}$ | $13$ | heuristic solution |
 | $\mathit{LB}$ | $6$ | dual certificate built by hand |
-| $z(\text{LP})$ | $\frac{25}{2}$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $\frac{25}{2}$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $13$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $\frac{25}{2}$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $\frac{25}{2}$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $13$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

@@ -104,14 +104,14 @@ The model written on the data of the instance:
 
 $$
 \begin{array}{rrrrrrrrrrrrr c l}
-\max & 10x_{11} & +10x_{12} & +10x_{13} & +15x_{21} & +15x_{22} & +15x_{23} & +30x_{31} & +30x_{32} & +30x_{33} & -20y_1 & -30y_2 & -15y_3 &  & \\
-\text{subject to} & x_{11} & +x_{12} & +x_{13} &  &  &  &  &  &  &  &  &  & \le & 1\\
- &  &  &  & x_{21} & +x_{22} & +x_{23} &  &  &  &  &  &  & \le & 1\\
- &  &  &  &  &  &  & x_{31} & +x_{32} & +x_{33} &  &  &  & \le & 1\\
- & 25x_{11} &  &  & +40x_{21} &  &  & +75x_{31} &  &  & -105y_1 &  &  & \le & 0\\
- &  & 25x_{12} &  &  & +40x_{22} &  &  & +75x_{32} &  &  & -110y_2 &  & \le & 0\\
- &  &  & 25x_{13} &  &  & +40x_{23} &  &  & +75x_{33} &  &  & -100y_3 & \le & 0\\
- & x_{11}, & x_{12}, & x_{13}, & x_{21}, & x_{22}, & x_{23}, & x_{31}, & x_{32}, & x_{33} &  &  &  & \in & \{0, 1\}\\
+\max & 10x_{1,1} & +10x_{1,2} & +10x_{1,3} & +15x_{2,1} & +15x_{2,2} & +15x_{2,3} & +30x_{3,1} & +30x_{3,2} & +30x_{3,3} & -20y_1 & -30y_2 & -15y_3 &  & \\
+\text{subject to} & x_{1,1} & +x_{1,2} & +x_{1,3} &  &  &  &  &  &  &  &  &  & \le & 1\\
+ &  &  &  & x_{2,1} & +x_{2,2} & +x_{2,3} &  &  &  &  &  &  & \le & 1\\
+ &  &  &  &  &  &  & x_{3,1} & +x_{3,2} & +x_{3,3} &  &  &  & \le & 1\\
+ & 25x_{1,1} &  &  & +40x_{2,1} &  &  & +75x_{3,1} &  &  & -105y_1 &  &  & \le & 0\\
+ &  & 25x_{1,2} &  &  & +40x_{2,2} &  &  & +75x_{3,2} &  &  & -110y_2 &  & \le & 0\\
+ &  &  & 25x_{1,3} &  &  & +40x_{2,3} &  &  & +75x_{3,3} &  &  & -100y_3 & \le & 0\\
+ & x_{1,1}, & x_{1,2}, & x_{1,3}, & x_{2,1}, & x_{2,2}, & x_{2,3}, & x_{3,1}, & x_{3,2}, & x_{3,3} &  &  &  & \in & \{0, 1\}\\
  &  &  &  &  &  &  &  &  &  & y_1, & y_2, & y_3 & \in & \{0, 1\}
 \end{array}
 $$
@@ -249,9 +249,9 @@ base problem.
 |---|---:|---|
 | $\mathit{UB}$ | $34$ | dual certificate built by hand |
 | $\mathit{LB}$ | $20$ | heuristic solution |
-| $z(\text{LP})$ | $34$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $\frac{680}{21}$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $20$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $34$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $\frac{680}{21}$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $20$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

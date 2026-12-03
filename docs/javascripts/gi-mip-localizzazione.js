@@ -87,7 +87,7 @@
         y_{lc} &\\ge 0, & \\forall l \\in \\{1, 2, \\dots, m\\},\\ \\forall c \\in \\{1, 2, \\dots, n\\}.`;
       const vars = [];
       for (let l = 0; l < NS; l++) vars[X(l)] = `x_{${l + 1}}`;
-      for (let l = 0; l < NS; l++) for (let k = 0; k < NC; k++) vars[Y(l, k)] = `y_{${l + 1}${k + 1}}`;
+      for (let l = 0; l < NS; l++) for (let k = 0; k < NC; k++) vars[Y(l, k)] = `y_{${l + 1},${k + 1}}`;
       const ys = [];
       for (let l = 0; l < NS; l++) for (let k = 0; k < NC; k++) ys.push(Y(l, k));
       const num = H.numLP({ senso: "min", vars, c: R.P.c, cifre: 0, righe: R.P.A.map((a, q) => ({ a, rel: R.P.rel[q], rhs: R.P.b[q] })),

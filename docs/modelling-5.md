@@ -232,17 +232,17 @@ full like this, one column per variable.
 
 $$
 \begin{array}{rrrrrrrrrrr c l}
-\max & 9x_2 & +7x_3 & +4x_4 & +8x_5 & +3x_6 & +6x_7 & +2x_8 & +5x_9 & +7x_{10} & +6x_{11} &  & \\
-\text{subject to} & 4x_2 & +3x_3 & +2x_4 & +4x_5 & +2x_6 & +3x_7 & +x_8 & +3x_9 & +4x_{10} & +3x_{11} & \le & 14\\
- &  & -x_3 & +x_4 &  &  &  &  &  &  &  & \ge & 0\\
- &  & x_3 &  & +x_5 &  &  &  &  &  &  & \le & 1\\
- & x_2 &  &  &  &  & +x_7 & -x_8 &  &  &  & \le & 1\\
- & -x_2 &  &  &  &  &  &  & +x_9 &  &  & \ge & 0\\
- &  &  &  &  &  & -x_7 &  & +x_9 &  &  & \ge & 0\\
- &  & x_3 & +x_4 &  &  &  &  &  & +x_{10} &  & \le & 2\\
- &  & x_3 &  &  &  &  &  &  &  & +x_{11} & \le & 1\\
- &  &  & x_4 &  &  &  &  &  &  & +x_{11} & \le & 1\\
- & x_2, & x_3, & x_4, & x_5, & x_6, & x_7, & x_8, & x_9, & x_{10}, & x_{11} & \in & \{0, 1\}
+\max & 9x_1 & +7x_2 & +4x_3 & +8x_4 & +3x_5 & +6x_6 & +2x_7 & +5x_8 & +7x_9 & +6x_{10} &  & \\
+\text{subject to} & 4x_1 & +3x_2 & +2x_3 & +4x_4 & +2x_5 & +3x_6 & +x_7 & +3x_8 & +4x_9 & +3x_{10} & \le & 14\\
+ &  & -x_2 & +x_3 &  &  &  &  &  &  &  & \ge & 0\\
+ &  & x_2 &  & +x_4 &  &  &  &  &  &  & \le & 1\\
+ & x_1 &  &  &  &  & +x_6 & -x_7 &  &  &  & \le & 1\\
+ & -x_1 &  &  &  &  &  &  & +x_8 &  &  & \ge & 0\\
+ &  &  &  &  &  & -x_6 &  & +x_8 &  &  & \ge & 0\\
+ &  & x_2 & +x_3 &  &  &  &  &  & +x_9 &  & \le & 2\\
+ &  & x_2 &  &  &  &  &  &  &  & +x_{10} & \le & 1\\
+ &  &  & x_3 &  &  &  &  &  &  & +x_{10} & \le & 1\\
+ & x_1, & x_2, & x_3, & x_4, & x_5, & x_6, & x_7, & x_8, & x_9, & x_{10} & \in & \{0, 1\}
 \end{array}
 $$
 
@@ -474,14 +474,14 @@ The notebook is
 
     def modello_selezione(con_logica=True):
         m = nuovo_modello("project_selection")
-        xv = m.addVars(R(1, 11), vtype=GRB.BINARY, name="x")
-        m.setObjective(gp.quicksum(r[p] * xv[p] for p in R(1, 11)), GRB.MAXIMIZE)
-        m.addConstr(gp.quicksum(b[p] * xv[p] for p in R(1, 11)) <= budget, name="budget")
+        xv = m.addVars(10, vtype=GRB.BINARY, name="x")      # indices from 0: x[p-1] is project p
+        m.setObjective(gp.quicksum(r[p] * xv[p - 1] for p in R(1, 11)), GRB.MAXIMIZE)
+        m.addConstr(gp.quicksum(b[p] * xv[p - 1] for p in R(1, 11)) <= budget, name="budget")
         if con_logica:
             for i, (_, formula) in enumerate(ESERCIZI["2.1"], 1):
                 for j, cl in enumerate(cnf(formula), 1):
                     coef, verso, rhs = vincolo(cl)
-                    lhs = gp.quicksum(k * xv[int(n[1:])] for n, k in coef.items())
+                    lhs = gp.quicksum(k * xv[int(n[1:]) - 1] for n, k in coef.items())
                     m.addConstr(lhs <= rhs if verso == "<=" else lhs >= rhs, name=f"logic{i}_{j}")
         return m, xv
 
@@ -492,7 +492,7 @@ The notebook is
     salva_modello(m_log, "cap02_progetti")
     z_log = risolvi(m_log)
     zlp_log, _, _ = rilassamento(m_log, rafforzato=True)
-    scelti = sorted(p for p in R(1, 11) if x_log[p].X > 0.5)
+    scelti = sorted(p for p in R(1, 11) if x_log[p - 1].X > 0.5)
     print(f"Without the logical constraints:  z = {frazione(z_libero)}")
     print(f"With the logical constraints:     z = {frazione(z_log)}   projects chosen: {scelti}")
     print(f"                                  cost {sum(b[p] for p in scelti)} out of a budget of {budget}")

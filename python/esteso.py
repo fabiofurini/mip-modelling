@@ -57,7 +57,7 @@ def _indice(pezzo: str) -> str:
 
 
 def nome_latex(nome: str) -> str:
-    """`x[0,1]` -> `x_{12}`, `alpha[2]` -> `\\alpha_3`, `gamma` -> `\\gamma`."""
+    """`x[0,1]` -> `x_{1,2}`, `alpha[2]` -> `\\alpha_3`, `gamma` -> `\\gamma`."""
     radice, _, coda = nome.partition("[")
     radice = radice.strip()
     if not coda:
@@ -68,7 +68,8 @@ def nome_latex(nome: str) -> str:
     testa = f"\\{radice}" if radice in GRECHE else radice
     if not coda:
         return testa
-    indici = "".join(_indice(p) for p in coda.rstrip("]").split(","))
+    # piu' indici separati dalla virgola: x_{1,3}, non x_{13}, che si legge «x tredici» (Fabio, 3/12/2026)
+    indici = ",".join(_indice(p) for p in coda.rstrip("]").split(","))
     return f"{testa}_{{{indici}}}" if len(indici) > 1 else f"{testa}_{indici}"
 
 
@@ -180,13 +181,14 @@ def array_esteso(m: gp.Model, etichetta_vincoli: str = "subject to") -> str:
 # ---------------------------------------------------------------- testo
 
 def _senza_latex(t: str) -> str:
-    """`x_{11}` -> `x11`, `\\le` -> `<=`, `\\frac{a}{b}` -> `a/b`: the model in plain text."""
+    """`x_{1,1}` -> `x(1,1)`, `\\le` -> `<=`, `\\frac{a}{b}` -> `a/b`: the model in plain text."""
     t = re.sub(r"\\text\{([^}]*)\}", r"\1", t)
     t = re.sub(r"\\frac\{([^}]*)\}\{([^}]*)\}", r"\1/\2", t)
     t = t.replace("\\le", "<=").replace("\\ge", ">=").replace("\\gtreqless", "free")
     t = t.replace("\\min", "min").replace("\\max", "max")
     t = t.replace("\\in", "in").replace("\\{", "{").replace("\\}", "}")
     t = t.replace("\\Z", "Z").replace("\\Q", "Q").replace("\\R", "R")
+    t = re.sub(r"_\{([^}]*,[^}]*)\}", r"(\1)", t)   # x_{1,3} -> x(1,3)
     t = re.sub(r"_\{([^}]*)\}", r"\1", t).replace("_", "")
     t = t.replace("\\,", "").replace("{,}", ",").replace("\\", "")
     return t.strip()

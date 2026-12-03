@@ -123,9 +123,9 @@ $n = 3$ jobs, $k = 3$ machines:
 
 The model for the instance: objective $\min\ 8y_1 + 7y_2 + 5y_3$; three
 assignment constraints; the three link constraints
-$-6x_{11} - 5x_{21} - 20x_{31} + 25y_1 \ge 0$,
-$-5x_{12} - 10x_{22} - 13x_{32} + 20y_2 \ge 0$,
-$-3x_{13} - 2x_{23} - 10x_{33} + 12y_3 \ge 0$.
+$-6x_{1,1} - 5x_{2,1} - 20x_{3,1} + 25y_1 \ge 0$,
+$-5x_{1,2} - 10x_{2,2} - 13x_{3,2} + 20y_2 \ge 0$,
+$-3x_{1,3} - 2x_{2,3} - 10x_{3,3} + 12y_3 \ge 0$.
 
 The model written on the data of the instance:
 
@@ -136,13 +136,13 @@ The model written on the data of the instance:
 $$
 \begin{array}{rrrrrrrrrrrrr c l}
 \min &  &  &  &  &  &  &  &  &  & 8y_1 & +7y_2 & +5y_3 &  & \\
-\text{subject to} & x_{11} & +x_{12} & +x_{13} &  &  &  &  &  &  &  &  &  & = & 1\\
- &  &  &  & x_{21} & +x_{22} & +x_{23} &  &  &  &  &  &  & = & 1\\
- &  &  &  &  &  &  & x_{31} & +x_{32} & +x_{33} &  &  &  & = & 1\\
- & -6x_{11} &  &  & -5x_{21} &  &  & -20x_{31} &  &  & +25y_1 &  &  & \ge & 0\\
- &  & -5x_{12} &  &  & -10x_{22} &  &  & -13x_{32} &  &  & +20y_2 &  & \ge & 0\\
- &  &  & -3x_{13} &  &  & -2x_{23} &  &  & -10x_{33} &  &  & +12y_3 & \ge & 0\\
- & x_{11}, & x_{12}, & x_{13}, & x_{21}, & x_{22}, & x_{23}, & x_{31}, & x_{32}, & x_{33} &  &  &  & \in & \{0, 1\}\\
+\text{subject to} & x_{1,1} & +x_{1,2} & +x_{1,3} &  &  &  &  &  &  &  &  &  & = & 1\\
+ &  &  &  & x_{2,1} & +x_{2,2} & +x_{2,3} &  &  &  &  &  &  & = & 1\\
+ &  &  &  &  &  &  & x_{3,1} & +x_{3,2} & +x_{3,3} &  &  &  & = & 1\\
+ & -6x_{1,1} &  &  & -5x_{2,1} &  &  & -20x_{3,1} &  &  & +25y_1 &  &  & \ge & 0\\
+ &  & -5x_{1,2} &  &  & -10x_{2,2} &  &  & -13x_{3,2} &  &  & +20y_2 &  & \ge & 0\\
+ &  &  & -3x_{1,3} &  &  & -2x_{2,3} &  &  & -10x_{3,3} &  &  & +12y_3 & \ge & 0\\
+ & x_{1,1}, & x_{1,2}, & x_{1,3}, & x_{2,1}, & x_{2,2}, & x_{2,3}, & x_{3,1}, & x_{3,2}, & x_{3,3} &  &  &  & \in & \{0, 1\}\\
  &  &  &  &  &  &  &  &  &  & y_1, & y_2, & y_3 & \in & \{0, 1\}
 \end{array}
 $$
@@ -233,7 +233,7 @@ used, but the relaxation spreads it over the minutes.
 optimal for the dual. With $y_m \le 1$ and $x_{jm} \le 1$ the strengthened
 relaxation is $z(\text{LP}^+) = 1273/200 = 6.365$; with the disaggregated
 links $x_{jm} \le y_m$ it rises to $440/67 = 6.567$. Integer optimum $12$:
-machines 2 and 3 on, $\tilde x_{12} = \tilde x_{23} = \tilde x_{33} = 1$.
+machines 2 and 3 on, $\tilde x_{1,2} = \tilde x_{2,3} = \tilde x_{3,3} = 1$.
 
 | $UB$ | $LB$ (hand dual) | $z(\text{LP})$ | $z(\text{LP}^+)$ | $z(\text{MILP})$ | heuristic gap |
 |---:|---:|---:|---:|---:|---:|
@@ -293,9 +293,9 @@ machine. What grows is the integer optimum, and therefore the gap.
 |---|---:|---|
 | $\mathit{UB}$ | $12$ | heuristic solution |
 | $\mathit{LB}$ | $\frac{25}{4}$ | dual certificate built by hand |
-| $z(\text{LP})$ | $\frac{25}{4}$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $\frac{1273}{200}$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $12$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $\frac{25}{4}$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $\frac{1273}{200}$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $12$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

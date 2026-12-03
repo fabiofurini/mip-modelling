@@ -314,9 +314,9 @@ not manage: it stays at $8700$, and the optimum drops from $9700$ to $9200$.
 |---|---:|---|
 | $\mathit{UB}$ | $\frac{32500}{3}$ | dual certificate built by hand |
 | $\mathit{LB}$ | $8700$ | heuristic solution |
-| $z(\text{LP})$ | $\frac{29875}{3}$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $\frac{28750}{3}$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $9200$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $\frac{29875}{3}$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $\frac{28750}{3}$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $9200$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

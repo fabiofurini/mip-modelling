@@ -120,19 +120,19 @@ The model written on the data of the instance:
 
 $$
 \begin{array}{rrrrrrrrr c l}
-\max & x_{11} & +x_{12} & +x_{21} & +x_{22} & +y_{11} & +y_{12} & +y_{21} & +y_{22} &  & \\
-\text{subject to} & x_{11} & +x_{12} &  &  &  &  &  &  & \le & 8\\
- &  &  & x_{21} & +x_{22} &  &  &  &  & \le & 10\\
- &  &  &  &  & y_{11} & +y_{12} &  &  & \le & 4\\
- &  &  &  &  &  &  & y_{21} & +y_{22} & \le & 12\\
- & x_{11} &  & +x_{21} &  & +y_{11} &  & +y_{21} &  & \le & 15\\
- &  & x_{12} &  & +x_{22} &  & +y_{12} &  & +y_{22} & \le & 8\\
- & x_{11} &  & +x_{21} &  & -y_{11} &  & -y_{21} &  & \ge & 0\\
- &  & x_{12} &  & +x_{22} &  & -y_{12} &  & -y_{22} & \ge & 0\\
- & x_{11} &  & -x_{21} &  & +y_{11} &  & -y_{21} &  & \ge & 0\\
- &  & x_{12} &  & -x_{22} &  & +y_{12} &  & -y_{22} & \ge & 0\\
- & x_{11}, & x_{12}, & x_{21}, & x_{22} &  &  &  &  & \in & \Z_{\ge 0}\\
- &  &  &  &  & y_{11}, & y_{12}, & y_{21}, & y_{22} & \in & \Z_{\ge 0}
+\max & x_{1,1} & +x_{1,2} & +x_{2,1} & +x_{2,2} & +y_{1,1} & +y_{1,2} & +y_{2,1} & +y_{2,2} &  & \\
+\text{subject to} & x_{1,1} & +x_{1,2} &  &  &  &  &  &  & \le & 8\\
+ &  &  & x_{2,1} & +x_{2,2} &  &  &  &  & \le & 10\\
+ &  &  &  &  & y_{1,1} & +y_{1,2} &  &  & \le & 4\\
+ &  &  &  &  &  &  & y_{2,1} & +y_{2,2} & \le & 12\\
+ & x_{1,1} &  & +x_{2,1} &  & +y_{1,1} &  & +y_{2,1} &  & \le & 15\\
+ &  & x_{1,2} &  & +x_{2,2} &  & +y_{1,2} &  & +y_{2,2} & \le & 8\\
+ & x_{1,1} &  & +x_{2,1} &  & -y_{1,1} &  & -y_{2,1} &  & \ge & 0\\
+ &  & x_{1,2} &  & +x_{2,2} &  & -y_{1,2} &  & -y_{2,2} & \ge & 0\\
+ & x_{1,1} &  & -x_{2,1} &  & +y_{1,1} &  & -y_{2,1} &  & \ge & 0\\
+ &  & x_{1,2} &  & -x_{2,2} &  & +y_{1,2} &  & -y_{2,2} & \ge & 0\\
+ & x_{1,1}, & x_{1,2}, & x_{2,1}, & x_{2,2} &  &  &  &  & \in & \Z_{\ge 0}\\
+ &  &  &  &  & y_{1,1}, & y_{1,2}, & y_{2,1}, & y_{2,2} & \in & \Z_{\ge 0}
 \end{array}
 $$
 
@@ -190,19 +190,19 @@ The same dual, written on the data of the instance:
 $$
 \begin{array}{rrrrrrrrrrr c l}
 \min & 8\alpha_1 & +10\alpha_2 & +4\beta_1 & +12\beta_2 & +15\gamma_1 & +8\gamma_2 &  &  &  &  &  & \\
-\text{subject to} & \alpha_1 &  &  &  & +\gamma_1 &  & -\delta_1 &  & -\varepsilon_{21} &  & \ge & 1\\
- &  &  & \beta_1 &  & +\gamma_1 &  & +\delta_1 &  & -\varepsilon_{21} &  & \ge & 1\\
- & \alpha_1 &  &  &  &  & +\gamma_2 &  & -\delta_2 &  & -\varepsilon_{22} & \ge & 1\\
- &  &  & \beta_1 &  &  & +\gamma_2 &  & +\delta_2 &  & -\varepsilon_{22} & \ge & 1\\
- &  & \alpha_2 &  &  & +\gamma_1 &  & -\delta_1 &  & +\varepsilon_{21} &  & \ge & 1\\
- &  &  &  & \beta_2 & +\gamma_1 &  & +\delta_1 &  & +\varepsilon_{21} &  & \ge & 1\\
- &  & \alpha_2 &  &  &  & +\gamma_2 &  & -\delta_2 &  & +\varepsilon_{22} & \ge & 1\\
- &  &  &  & \beta_2 &  & +\gamma_2 &  & +\delta_2 &  & +\varepsilon_{22} & \ge & 1\\
+\text{subject to} & \alpha_1 &  &  &  & +\gamma_1 &  & -\delta_1 &  & -\varepsilon_{2,1} &  & \ge & 1\\
+ &  &  & \beta_1 &  & +\gamma_1 &  & +\delta_1 &  & -\varepsilon_{2,1} &  & \ge & 1\\
+ & \alpha_1 &  &  &  &  & +\gamma_2 &  & -\delta_2 &  & -\varepsilon_{2,2} & \ge & 1\\
+ &  &  & \beta_1 &  &  & +\gamma_2 &  & +\delta_2 &  & -\varepsilon_{2,2} & \ge & 1\\
+ &  & \alpha_2 &  &  & +\gamma_1 &  & -\delta_1 &  & +\varepsilon_{2,1} &  & \ge & 1\\
+ &  &  &  & \beta_2 & +\gamma_1 &  & +\delta_1 &  & +\varepsilon_{2,1} &  & \ge & 1\\
+ &  & \alpha_2 &  &  &  & +\gamma_2 &  & -\delta_2 &  & +\varepsilon_{2,2} & \ge & 1\\
+ &  &  &  & \beta_2 &  & +\gamma_2 &  & +\delta_2 &  & +\varepsilon_{2,2} & \ge & 1\\
  & \alpha_1, & \alpha_2 &  &  &  &  &  &  &  &  & \ge & 0\\
  &  &  & \beta_1, & \beta_2 &  &  &  &  &  &  & \ge & 0\\
  &  &  &  &  & \gamma_1, & \gamma_2 &  &  &  &  & \ge & 0\\
  &  &  &  &  &  &  & \delta_1, & \delta_2 &  &  & \ge & 0\\
- &  &  &  &  &  &  &  &  & \varepsilon_{21}, & \varepsilon_{22} & \ge & 0
+ &  &  &  &  &  &  &  &  & \varepsilon_{2,1}, & \varepsilon_{2,2} & \ge & 0
 \end{array}
 $$
 
@@ -316,9 +316,9 @@ reaches $20$, the optimum is $24$.
 |---|---:|---|
 | $\mathit{UB}$ | $28$ | dual certificate built by hand |
 | $\mathit{LB}$ | $20$ | heuristic solution |
-| $z(\text{LP})$ | $24$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $24$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $24$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $24$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $24$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $24$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

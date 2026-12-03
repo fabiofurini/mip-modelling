@@ -290,9 +290,9 @@ lot, completes with bread and reaches $31/3$, which is the optimum.
 |---|---:|---|
 | $\mathit{UB}$ | $\frac{31}{3}$ | heuristic solution |
 | $\mathit{LB}$ | $9$ | dual certificate built by hand |
-| $z(\text{LP})$ | $\frac{28}{3}$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $\frac{31}{3}$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $\frac{31}{3}$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $\frac{28}{3}$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $\frac{31}{3}$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $\frac{31}{3}$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

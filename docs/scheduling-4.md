@@ -106,22 +106,22 @@ The model written on the data of the instance:
 $$
 \begin{array}{rrrrrrrrrrrrr c l}
 \min &  &  &  &  &  &  &  &  &  & y_1 & +y_2 & +y_3 &  & \\
-\text{subject to} & x_{11} & +x_{12} & +x_{13} &  &  &  &  &  &  &  &  &  & = & 1\\
- &  &  &  & x_{21} & +x_{22} & +x_{23} &  &  &  &  &  &  & = & 1\\
- &  &  &  &  &  &  & x_{31} & +x_{32} & +x_{33} &  &  &  & = & 1\\
- & x_{11} &  &  & +x_{21} &  &  & +x_{31} &  &  &  &  &  & \le & 1\\
- &  & x_{12} &  &  & +x_{22} &  &  & +x_{32} &  &  &  &  & \le & 2\\
- &  &  & x_{13} &  &  & +x_{23} &  &  & +x_{33} &  &  &  & \le & 2\\
- & -6x_{11} &  &  &  &  &  &  &  &  & +y_1 &  &  & \ge & 0\\
- &  & -5x_{12} &  &  &  &  &  &  &  &  & +y_2 &  & \ge & 0\\
- &  &  & -3x_{13} &  &  &  &  &  &  &  &  & +y_3 & \ge & 0\\
- &  &  &  & -5x_{21} &  &  &  &  &  & +y_1 &  &  & \ge & 0\\
- &  &  &  &  & -10x_{22} &  &  &  &  &  & +y_2 &  & \ge & 0\\
- &  &  &  &  &  & -2x_{23} &  &  &  &  &  & +y_3 & \ge & 0\\
- &  &  &  &  &  &  & -20x_{31} &  &  & +y_1 &  &  & \ge & 0\\
- &  &  &  &  &  &  &  & -13x_{32} &  &  & +y_2 &  & \ge & 0\\
- &  &  &  &  &  &  &  &  & -10x_{33} &  &  & +y_3 & \ge & 0\\
- & x_{11}, & x_{12}, & x_{13}, & x_{21}, & x_{22}, & x_{23}, & x_{31}, & x_{32}, & x_{33} &  &  &  & \in & \{0, 1\}\\
+\text{subject to} & x_{1,1} & +x_{1,2} & +x_{1,3} &  &  &  &  &  &  &  &  &  & = & 1\\
+ &  &  &  & x_{2,1} & +x_{2,2} & +x_{2,3} &  &  &  &  &  &  & = & 1\\
+ &  &  &  &  &  &  & x_{3,1} & +x_{3,2} & +x_{3,3} &  &  &  & = & 1\\
+ & x_{1,1} &  &  & +x_{2,1} &  &  & +x_{3,1} &  &  &  &  &  & \le & 1\\
+ &  & x_{1,2} &  &  & +x_{2,2} &  &  & +x_{3,2} &  &  &  &  & \le & 2\\
+ &  &  & x_{1,3} &  &  & +x_{2,3} &  &  & +x_{3,3} &  &  &  & \le & 2\\
+ & -6x_{1,1} &  &  &  &  &  &  &  &  & +y_1 &  &  & \ge & 0\\
+ &  & -5x_{1,2} &  &  &  &  &  &  &  &  & +y_2 &  & \ge & 0\\
+ &  &  & -3x_{1,3} &  &  &  &  &  &  &  &  & +y_3 & \ge & 0\\
+ &  &  &  & -5x_{2,1} &  &  &  &  &  & +y_1 &  &  & \ge & 0\\
+ &  &  &  &  & -10x_{2,2} &  &  &  &  &  & +y_2 &  & \ge & 0\\
+ &  &  &  &  &  & -2x_{2,3} &  &  &  &  &  & +y_3 & \ge & 0\\
+ &  &  &  &  &  &  & -20x_{3,1} &  &  & +y_1 &  &  & \ge & 0\\
+ &  &  &  &  &  &  &  & -13x_{3,2} &  &  & +y_2 &  & \ge & 0\\
+ &  &  &  &  &  &  &  &  & -10x_{3,3} &  &  & +y_3 & \ge & 0\\
+ & x_{1,1}, & x_{1,2}, & x_{1,3}, & x_{2,1}, & x_{2,2}, & x_{2,3}, & x_{3,1}, & x_{3,2}, & x_{3,3} &  &  &  & \in & \{0, 1\}\\
  &  &  &  &  &  &  &  &  &  & y_1, & y_2, & y_3 & \ge & 0
 \end{array}
 $$
@@ -170,21 +170,21 @@ The same dual, written on the data of the instance:
 $$
 \begin{array}{rrrrrrrrrrrrrrrr c l}
 \max & \mu_1 & +\mu_2 & +\mu_3 & +\pi_1 & +2\pi_2 & +2\pi_3 &  &  &  &  &  &  &  &  &  &  & \\
-\text{subject to} & \mu_1 &  &  & +\pi_1 &  &  & -6\lambda_{11} &  &  &  &  &  &  &  &  & \le & 0\\
- & \mu_1 &  &  &  & +\pi_2 &  &  & -5\lambda_{12} &  &  &  &  &  &  &  & \le & 0\\
- & \mu_1 &  &  &  &  & +\pi_3 &  &  & -3\lambda_{13} &  &  &  &  &  &  & \le & 0\\
- &  & \mu_2 &  & +\pi_1 &  &  &  &  &  & -5\lambda_{21} &  &  &  &  &  & \le & 0\\
- &  & \mu_2 &  &  & +\pi_2 &  &  &  &  &  & -10\lambda_{22} &  &  &  &  & \le & 0\\
- &  & \mu_2 &  &  &  & +\pi_3 &  &  &  &  &  & -2\lambda_{23} &  &  &  & \le & 0\\
- &  &  & \mu_3 & +\pi_1 &  &  &  &  &  &  &  &  & -20\lambda_{31} &  &  & \le & 0\\
- &  &  & \mu_3 &  & +\pi_2 &  &  &  &  &  &  &  &  & -13\lambda_{32} &  & \le & 0\\
- &  &  & \mu_3 &  &  & +\pi_3 &  &  &  &  &  &  &  &  & -10\lambda_{33} & \le & 0\\
- &  &  &  &  &  &  & \lambda_{11} &  &  & +\lambda_{21} &  &  & +\lambda_{31} &  &  & \le & 1\\
- &  &  &  &  &  &  &  & \lambda_{12} &  &  & +\lambda_{22} &  &  & +\lambda_{32} &  & \le & 1\\
- &  &  &  &  &  &  &  &  & \lambda_{13} &  &  & +\lambda_{23} &  &  & +\lambda_{33} & \le & 1\\
+\text{subject to} & \mu_1 &  &  & +\pi_1 &  &  & -6\lambda_{1,1} &  &  &  &  &  &  &  &  & \le & 0\\
+ & \mu_1 &  &  &  & +\pi_2 &  &  & -5\lambda_{1,2} &  &  &  &  &  &  &  & \le & 0\\
+ & \mu_1 &  &  &  &  & +\pi_3 &  &  & -3\lambda_{1,3} &  &  &  &  &  &  & \le & 0\\
+ &  & \mu_2 &  & +\pi_1 &  &  &  &  &  & -5\lambda_{2,1} &  &  &  &  &  & \le & 0\\
+ &  & \mu_2 &  &  & +\pi_2 &  &  &  &  &  & -10\lambda_{2,2} &  &  &  &  & \le & 0\\
+ &  & \mu_2 &  &  &  & +\pi_3 &  &  &  &  &  & -2\lambda_{2,3} &  &  &  & \le & 0\\
+ &  &  & \mu_3 & +\pi_1 &  &  &  &  &  &  &  &  & -20\lambda_{3,1} &  &  & \le & 0\\
+ &  &  & \mu_3 &  & +\pi_2 &  &  &  &  &  &  &  &  & -13\lambda_{3,2} &  & \le & 0\\
+ &  &  & \mu_3 &  &  & +\pi_3 &  &  &  &  &  &  &  &  & -10\lambda_{3,3} & \le & 0\\
+ &  &  &  &  &  &  & \lambda_{1,1} &  &  & +\lambda_{2,1} &  &  & +\lambda_{3,1} &  &  & \le & 1\\
+ &  &  &  &  &  &  &  & \lambda_{1,2} &  &  & +\lambda_{2,2} &  &  & +\lambda_{3,2} &  & \le & 1\\
+ &  &  &  &  &  &  &  &  & \lambda_{1,3} &  &  & +\lambda_{2,3} &  &  & +\lambda_{3,3} & \le & 1\\
  & \mu_1, & \mu_2, & \mu_3 &  &  &  &  &  &  &  &  &  &  &  &  & \gtreqless & 0\\
  &  &  &  & \pi_1, & \pi_2, & \pi_3 &  &  &  &  &  &  &  &  &  & \le & 0\\
- &  &  &  &  &  &  & \lambda_{11}, & \lambda_{12}, & \lambda_{13}, & \lambda_{21}, & \lambda_{22}, & \lambda_{23}, & \lambda_{31}, & \lambda_{32}, & \lambda_{33} & \ge & 0
+ &  &  &  &  &  &  & \lambda_{1,1}, & \lambda_{1,2}, & \lambda_{1,3}, & \lambda_{2,1}, & \lambda_{2,2}, & \lambda_{2,3}, & \lambda_{3,1}, & \lambda_{3,2}, & \lambda_{3,3} & \ge & 0
 \end{array}
 $$
 
@@ -260,9 +260,9 @@ the harmonic mean of the times of that job. The recipe turns out to be
 |---|---:|---|
 | $\mathit{UB}$ | $13$ | heuristic solution |
 | $\mathit{LB}$ | $\frac{260}{59}$ | dual certificate built by hand |
-| $z(\text{LP})$ | $\frac{260}{59}$ | relaxation without the bounds |
-| $z(\text{LP}^+)$ | $\frac{260}{59}$ | relaxation with the bounds |
-| $z(\text{MILP})$ | $10$ | optimum of the MILP |
+| $z(\mathit{LP})$ | $\frac{260}{59}$ | relaxation without the bounds |
+| $z(\mathit{LP}^+)$ | $\frac{260}{59}$ | relaxation with the bounds |
+| $z(\mathit{MILP})$ | $10$ | optimum of the MILP |
 
 <!-- tabella-variante: fine -->
 

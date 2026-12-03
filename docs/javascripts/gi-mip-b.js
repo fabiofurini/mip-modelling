@@ -460,10 +460,10 @@
       const K = R.passi.length - 1, k = M.passoK(st, K, PASSO), E = R.passi[k], nf = (x) => GI.num(x, 2);
       if (E.fase === "inizio") return T(`\\text{partenza: città } ${E.path[0] + 1}`, `\\text{start: city } ${E.path[0] + 1}`);
       const stretto = st.board && st.board.canvasWidth < 620;
-      if (E.fase === "nn" && stretto) return `d_{${E.da + 1}${E.a + 1}} = ${nf(dist(D.P, E.da, E.a))} = \\min_j d_{${E.da + 1}j}`;
+      if (E.fase === "nn" && stretto) return `d_{${E.da + 1},${E.a + 1}} = ${nf(dist(D.P, E.da, E.a))} = \\min_j d_{${E.da + 1},j}`;
       if (E.fase === "nn") {
-        return T(`\\min_{j\\ \\text{non visitata}} d_{${E.da + 1}j} = d_{${E.da + 1}${E.a + 1}} = ${nf(dist(D.P, E.da, E.a))} \\qquad \\text{lunghezza parziale} = ${nf(E.len)}`,
-          `\\min_{j\\ \\text{unvisited}} d_{${E.da + 1}j} = d_{${E.da + 1}${E.a + 1}} = ${nf(dist(D.P, E.da, E.a))} \\qquad \\text{partial length} = ${nf(E.len)}`);
+        return T(`\\min_{j\\ \\text{non visitata}} d_{${E.da + 1},j} = d_{${E.da + 1},${E.a + 1}} = ${nf(dist(D.P, E.da, E.a))} \\qquad \\text{lunghezza parziale} = ${nf(E.len)}`,
+          `\\min_{j\\ \\text{unvisited}} d_{${E.da + 1},j} = d_{${E.da + 1},${E.a + 1}} = ${nf(dist(D.P, E.da, E.a))} \\qquad \\text{partial length} = ${nf(E.len)}`);
       }
       const gap = (E.len - R.ott.len) / R.ott.len;
       return `\\ub = ${nf(E.len)} \\;\\ge\\; \\zmilp = ${nf(R.ott.len)}` + (stretto ? "" : ` \\qquad \\text{gap} = ${pct(gap)}`);
