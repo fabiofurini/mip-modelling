@@ -530,7 +530,7 @@
       const nota = T("«—»: valore nullo.", "«—»: zero value.") +
         (R.nOtt > 1 ? " " + T(`Ci sono ${R.nOtt} piani ottimi con lo stesso costo: si mostra quello con meno setup.`, `There are ${R.nOtt} optimal plans with the same cost: the one with fewer setups is shown.`) : "");
       return SOL.blocco(
-        SOL.valore(T("Costo ottimo", "Optimal cost"), FR.euro(R.z), R.zLP === null ? null : FR.euro(R.zLP), R.gap === null ? null : FR.gap(R.z, R.zLP)),
+        SOL.valore(T("Costo ottimo", "Optimal cost"), tx(FR.tex(R.z)), R.zLP === null ? null : tx(FR.tex(R.zLP)), R.gap === null ? null : FR.gap(R.z, R.zLP)),
         [SOL.tab("", intest, righe)], nota);
     },
     domanda: T("Porta \\(q_t\\) a 160 €: basta un solo setup, nel giorno 1. Riporta \\(q_t\\) a 50 € e \\(h_t\\) a 3 €: si aggiunge un setup nel giorno 4.",

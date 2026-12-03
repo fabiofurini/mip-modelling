@@ -170,8 +170,8 @@
       if (R.stato !== "ottimo") return "";
       const H = L(), FR = H.FR;
       return H.SOL.blocco(
-        H.SOL.valore(T("Costo ottimo", "Optimal cost"), FR.euro(R.z), R.zLP === null ? null : FR.euro(R.zLP), R.zLP === null ? null : FR.gap(R.z, R.zLP)),
-        [H.SOL.tab(T("Sedi aperte \\(\\tilde x(\\text{MILP})\\) e litri spediti \\(\\tilde y(\\text{MILP})\\)", "Open sites \\(\\tilde x(\\text{MILP})\\) and litres shipped \\(\\tilde y(\\text{MILP})\\)"),
+        H.SOL.valore(T("Costo ottimo", "Optimal cost"), tx(FR.tex(R.z)), R.zLP === null ? null : tx(FR.tex(R.zLP)), R.zLP === null ? null : FR.gap(R.z, R.zLP)),
+        [H.SOL.tab(T("Sedi aperte \\(\\tilde x(\\text{MILP})\\) e quantità spedite \\(\\tilde y(\\text{MILP})\\)", "Open sites \\(\\tilde x(\\text{MILP})\\) and quantities shipped \\(\\tilde y(\\text{MILP})\\)"),
           [T("sede \\(l\\)", "site \\(l\\)"), "\\(\\tilde x_l\\)", ...[1, 2, 3, 4].map((k) => `\\(c = ${k}\\)`)],
           [0, 1, 2].map((l) => [String(l + 1), String(R.x[l]), ...R.y[l].map((q) => H.SOL.z(q))]))],
         T("«—»: nessuna spedizione.", "«—»: no shipment."));
