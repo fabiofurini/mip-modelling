@@ -82,11 +82,11 @@
         H.DV.tab(T("Fondi", "Funds"), ["\\(k\\)", "1", "2"], [["\\(b_k\\)", ...R.b.map(String)]]));
       const testo = T(
         "<b>Il problema.</b> Un comune ha alcuni progetti e alcuni fondi di finanziamento, ciascuno con il suo budget. " +
-        "Ogni progetto ha un costo e un beneficio stimato, e può essere finanziato da un solo fondo. Quali progetti finanziare, e con quale fondo, per massimizzare il beneficio totale senza superare i budget?" +
+        "Ogni progetto ha un costo e un beneficio stimato, e può essere finanziato da un solo fondo. Decidiamo quali progetti finanziare e con quale fondo. L'obiettivo è massimizzare il beneficio totale. I vincoli: ogni progetto è finanziato al più da un fondo e i progetti finanziati da un fondo non ne superano il budget." +
         "<br><b>Variabili:</b> \\(x_{ik} \\in \\{0,1\\}\\): vale 1 se il progetto \\(i\\) è finanziato dal fondo \\(k\\), con \\(i \\in \\{1, \\dots, n\\}\\) e \\(k \\in \\{1, \\dots, m\\}\\)." +
         "<br><b>Dati:</b> \\(n\\), \\(m\\): numero di progetti e di fondi; \\(p_i\\), \\(c_i\\): beneficio e costo (M€) del progetto \\(i\\); \\(b_k\\): budget del fondo \\(k\\) (M€); con \\(i \\in \\{1, \\dots, n\\}\\) e \\(k \\in \\{1, \\dots, m\\}\\)." + TAB,
         "<b>The problem.</b> A town has some projects and some funding sources, each with its own budget. " +
-        "Each project has a cost and an estimated benefit, and can be financed by one fund only. Which projects should be financed, and by which fund, to maximize the total benefit without exceeding the budgets?" +
+        "Each project has a cost and an estimated benefit, and can be financed by one fund only. We decide which projects to finance and by which fund. The objective is to maximize the total benefit. The constraints: each project is financed by at most one fund, and the projects financed by a fund do not exceed its budget." +
         "<br><b>Variables:</b> \\(x_{ik} \\in \\{0,1\\}\\): equals 1 if project \\(i\\) is financed by fund \\(k\\), with \\(i \\in \\{1, \\dots, n\\}\\) and \\(k \\in \\{1, \\dots, m\\}\\)." +
         "<br><b>Data:</b> \\(n\\), \\(m\\): number of projects and of funds; \\(p_i\\), \\(c_i\\): benefit and cost (M€) of project \\(i\\); \\(b_k\\): budget of fund \\(k\\) (M€); with \\(i \\in \\{1, \\dots, n\\}\\) and \\(k \\in \\{1, \\dots, m\\}\\)." + TAB);
       const V = !!st.el.dataset.vetrina;
