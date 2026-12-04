@@ -96,7 +96,7 @@
           `The MILP model of the instance: ${NV} variables (${NS} binary, ${NS * NC} continuous), ${R.P.b.length} constraints.`));
       const TAB = H.DV.tabelle(H.DV.tab(T("Dimensioni", "Sizes"), ["\\(m\\)", "\\(n\\)"], [[String(NS), String(NC)]]),
         H.DV.tab(T("Sedi", "Sites"), [T("sede \\(l\\)", "site \\(l\\)"), "\\(i_l\\) (€)", T("\\(u_l\\) (litri)", "\\(u_l\\) (litres)"),
-          ...[1, 2, 3, 4].map((k) => `\\(t_{l${k}}\\) (€)`)],
+          ...[1, 2, 3, 4].map((k) => `\\(t_{l,${k}}\\) (€)`)],
           [0, 1, 2].map((l) => [String(l + 1), String(R.inst[l]), String(DATI.u[l]), ...DATI.t[l].map(String)])),
         H.DV.tab(T("Clienti", "Customers"), [T("cliente \\(c\\)", "customer \\(c\\)"), "1", "2", "3", "4"],
           [[T("\\(d_c\\) (litri)", "\\(d_c\\) (litres)"), ...R.d.map(String)]]));
